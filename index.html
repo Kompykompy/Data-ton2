@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ton 2 Ops">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    
+    <title>Data Operational Ton 2 by Cakran</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: #0f172a; 
+            min-height: 100vh;
+            margin: 0;
+            color: #ffffff;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Full Screen Container */
+        .app-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Kuning Glossy Style */
+        .glossy-yellow { 
+            border: 2px solid #ffea00 !important; 
+            background: linear-gradient(145deg, #1e293b, #334155);
+            box-shadow: inset 0 2px 4px rgba(255, 234, 0, 0.1), 0 0 10px rgba(255, 234, 0, 0.2);
+            color: white;
+            font-weight: 700;
+        }
+
+        .input-box:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 234, 0, 0.5);
+            border-color: #ffffff !important;
+            outline: none;
+        }
+
+        label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+            color: #ffea00;
+            text-shadow: 0 0 5px rgba(255, 234, 0, 0.2);
+        }
+
+        .btn-main {
+            background: linear-gradient(180deg, #ffea00 0%, #d4af37 100%);
+            color: #000;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        /* PWA Install Prompt (Custom) */
+        #pwa-install {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: #ffea00;
+            color: black;
+            padding: 15px;
+            border-radius: 15px;
+            z-index: 100;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <div class="app-container">
+        <div class="text-center mb-6 mt-4">
+            <h1 class="text-3xl font-800 text-white tracking-tighter leading-none italic uppercase">
+                DATA OPERATIONAL<br>
+                <span class="text-yellow-400 not-italic text-lg">TON 2 BY CAKRAN</span>
+            </h1>
+        </div>
+
+        <div id="notif" class="hidden mb-6 p-4 rounded-2xl text-center font-bold"></div>
+
+        <div class="glass-card rounded-[2.5rem] p-6 sm:p-10">
+            <form id="laporanForm" class="space-y-5">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label><i class="fa-solid fa-calendar-day mr-2"></i>Tanggal</label>
+                        <input type="date" name="tgl" required class="input-box glossy-yellow w-full p-4 rounded-2xl">
+                    </div>
+                    <div>
+                        <label><i class="fa-solid fa-triangle-exclamation mr-2"></i>Kejadian</label>
+                        <select name="kejadian" required class="input-box glossy-yellow w-full p-4 rounded-2xl appearance-none">
+                            <option value="">-- Pilih Kejadian --</option>
+                            <option value="kebakaran">Kebakaran</option>
+                            <option value="evakuasi">Evakuasi</option>
+                            <option value="pengamanan">Pengamanan</option>
+                            <option value="poskotis">Poskotis</option>
+                            <option value="asuhan rembulan">Asuhan Rembulan</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label><i class="fa-solid fa-map-location-dot mr-2"></i>Alamat Lokasi</label>
+                    <textarea name="alamat" rows="2" placeholder="Masukkan alamat..." required class="input-box glossy-yellow w-full p-4 rounded-2xl"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label>Rayon / Pos</label>
+                        <select name="rayon" required class="input-box glossy-yellow w-full p-4 rounded-2xl">
+                            <option value="">-- Pilih --</option>
+                            <option value="rayon 4">Rayon 4</option>
+                            <option value="poskotis TIJ">Poskotis TIJ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Armada Unit</label>
+                        <select name="unit" required class="input-box glossy-yellow w-full p-4 rounded-2xl">
+                            <option value="">-- Pilih --</option>
+                            <option value="firedom">Firedom</option>
+                            <option value="ayaxx">Ayaxx</option>
+                            <option value="kajama">Kajama</option>
+                            <option value="pumper">Pumper</option>
+                            <option value="rescue">Rescue</option>
+                            <option value="water supply">Water Supply</option>
+                            <option value="tangker">Tangker</option>
+                            <option value="bronto 55">Bronto 55</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-black/30 p-5 rounded-[2rem] border border-yellow-400/10 space-y-4">
+                    <p class="text-center font-800 text-yellow-400 text-[10px] tracking-widest uppercase italic">Operational Personnel</p>
+                    
+                    <div>
+                        <label>Personil 1 (Komandan)</label>
+                        <select name="p1" required class="input-box glossy-yellow w-full p-3 rounded-xl">
+                            <option value="">-- Pilih Nama --</option>
+                            <option value="rachnoe wiyanto">Rachnoe Wiyanto</option>
+                            <option value="mulyanto">Mulyanto</option>
+                            <option value="masdarto">Masdarto</option>
+                            <option value="teguh madyo">Teguh Madyo</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Personil 2 (Juru Mudi)</label>
+                        <select name="p2" required class="input-box glossy-yellow w-full p-3 rounded-xl">
+                            <option value="">-- Pilih Nama --</option>
+                            <option value="ricky valentino">Ricky Valentino</option>
+                            <option value="eko siswanto">Eko siswanto</option>
+                            <option value="dwi hendro">Dwi Hendro</option>
+                            <option value="agus sulaiman">Agus Sulaiman</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <select name="p3" required class="input-box glossy-yellow w-full p-3 rounded-xl text-xs">
+                            <option value="">-- P3 --</option>
+                            <option value="unggul bawono">Unggul Bawono</option>
+                            <option value="wahyu kusumo">Wahyu Kusumo</option>
+                            <option value="m herta">M Herta</option>
+                            <option value="m dimas">M Dimas</option>
+                            <option value="herri cahyono">Herri Cahyono</option>
+                            <option value="eno fariz">Eno Fariz</option>
+                            <option value="agus supriadi">Agus Supriadi</option>
+                        </select>
+                        <select name="p4" required class="input-box glossy-yellow w-full p-3 rounded-xl text-xs">
+                            <option value="">-- P4 --</option>
+                            <option value="unggul bawono">Unggul Bawono</option>
+                            <option value="wahyu kusumo">Wahyu Kusumo</option>
+                            <option value="m herta">M Herta</option>
+                            <option value="m dimas">M Dimas</option>
+                            <option value="herri cahyono">Herri Cahyono</option>
+                            <option value="eno fariz">Eno Fariz</option>
+                            <option value="agus supriadi">Agus Supriadi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Keterangan Tambahan</label>
+                    <textarea name="keterangan" rows="2" placeholder="Catatan tugas..." class="input-box glossy-yellow w-full p-4 rounded-2xl"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" id="submitBtn" class="flex-[4] btn-main font-900 py-5 rounded-2xl transition-all active:scale-95 uppercase tracking-tighter text-lg shadow-lg">
+                        <i class="fa-solid fa-cloud-arrow-up mr-2"></i> SIMPAN
+                    </button>
+                    <button type="button" onclick="bukaSheet()" class="flex-1 bg-slate-800 text-yellow-400 border-2 border-yellow-400/50 py-5 rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-table text-xl"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="pwa-install" onclick="installApp()">
+        Klik di sini untuk tambahkan ke Layar Utama (Instal Aplikasi)
+    </div>
+
+    <script>
+        // --- LOGIKA FORM ---
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbw3boE3Zd4cyaWwJFcNa8xPAy7iHMhwSohX7eikMe3o6RsWSCOGv4uDDkWAG2iGKc1p/exec'; 
+        const sheetURL  = 'https://docs.google.com/spreadsheets/d/1YODvLYqaSax78ACWfjAXGoMrDVsz5ziUnevl90sgHuA/edit?usp=drivesdk'; 
+        const form = document.getElementById('laporanForm');
+        const btn = document.getElementById('submitBtn');
+        const notif = document.getElementById('notif');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i>';
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    notif.innerText = "BERHASIL DISIMPAN!";
+                    notif.className = "block mb-6 p-4 rounded-2xl text-center font-bold bg-yellow-400 text-black";
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-2"></i> SIMPAN';
+                    form.reset();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    setTimeout(() => { notif.className = "hidden"; }, 4000);
+                })
+                .catch(error => {
+                    alert('Gagal!');
+                    btn.disabled = false;
+                });
+        });
+
+        function bukaSheet() { window.open(sheetURL, '_blank'); }
+
+        // --- LOGIKA PWA (INSTALASI) ---
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('pwa-install').style.display = 'block';
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        document.getElementById('pwa-install').style.display = 'none';
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
